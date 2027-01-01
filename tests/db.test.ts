@@ -280,12 +280,17 @@ describe("opening a database never migrates one that holds data", () => {
       expect(results.flatMap((r) => r.applied!).sort((a, b) => a - b)).toEqual(shippedVersions().filter((v) => v > 8));
       expect(schemaOf(path)).toEqual(shippedVersions());
       const backups = readdirSync(join(cuddyDir, "backups")).filter((f) => f.endsWith(".db"));
-      expect(backups.length).toBeGreaterThanOrEqual(1);
-      for (const b of backups) {
+      // One that starts part way through another's run backs up what it finds: the schema just before
+      // the migration its backup is named for. Which ones do depends on timing; the first finds 8.
+      const schemas = backups.map((b) => {
         const copy = new Database(join(cuddyDir, "backups", b), { readonly: true });
-        expect({ b, schema: appliedVersionsOf(copy).at(-1) }).toEqual({ b, schema: 8 });
+        const schema = appliedVersionsOf(copy).at(-1)!;
         copy.close();
-      }
+        const named = Number(b.match(/^cuddy-pre-(\d+)-/)![1]);
+        expect({ b, schema }).toEqual({ b, schema: shippedVersions().filter((v) => v < named).at(-1)! });
+        return schema;
+      });
+      expect(schemas).toContain(8);
     }, 30_000);
   });
 });
