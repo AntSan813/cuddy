@@ -1,0 +1,26 @@
+node_modules/
+.bun/
+.cuddy/
+/notes/
+.claude/
+# Bundled default workspace template ships .claude/README.md.
+!templates/default/.claude/
+!templates/default/.claude/**
+~/
+.DS_Store
+dist/
+*.db
+*.db-wal
+*.db-shm
+# Per-workspace .env file written by `cuddy svc start` for the addressable
+# ui service, and common local secret variants (keep templates tracked).
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.test
+!.env.example
+!.env.sample
+!.env.template
+extension/dist/

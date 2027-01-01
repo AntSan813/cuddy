@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cuddy</title>
+    <link rel="icon" href="icons/icon.png" />
+    <!-- The Side Panel's tokens and components, then the Sea's, then this page's layout -->
+    <link rel="stylesheet" href="sidepanel.css" />
+    <link rel="stylesheet" href="sea-view.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body class="app">
+    <div class="app-shell">
+      <header class="app-top">
+        <a class="app-brand" href="#/sea" title="The Sea">
+          <img src="icons/icon.png" alt="" width="20" height="20" />
+          <span>cuddy</span>
+        </a>
+        <nav class="app-nav" aria-label="cuddy" data-app-nav></nav>
+        <div class="app-top-right">
+          <span class="app-hub" data-app-hub-badge title="The cuddy hub this browser talks to"></span>
+          <span class="conn-pill" role="status" data-app-conn data-state="disconnected">
+            <span class="conn-dot" aria-hidden="true"></span>
+            <span class="conn-label" data-app-conn-label>Offline</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- The Sea, a project, a ticket (sea-nav.ts): this element scrolls, so the stack keeps his place -->
+        <section class="sea-pane app-sea" data-app-sea aria-label="Sea">
+          <div class="sea-scroll" data-app-sea-root></div>
+        </section>
+        <!-- Insights and Settings (app-views.ts) -->
+        <div class="app-scroll" data-app-page hidden></div>
+      </main>
+
+      <div class="toast" data-toast hidden role="status"></div>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
