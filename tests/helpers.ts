@@ -21,9 +21,21 @@ export function tmpDir(): string {
   return real;
 }
 
+/** Remove a folder a process the test just ended may still be writing its last file into, which fails the removal as ENOTEMPTY. */
+function removeDir(dir: string): void {
+  for (let tries = 0; ; tries++) {
+    try {
+      return rmSync(dir, { recursive: true, force: true });
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "ENOTEMPTY" || tries === 40) throw err;
+      Bun.sleepSync(25);
+    }
+  }
+}
+
 export function cleanupTmpDirs(): void {
   for (const d of _dirs) {
-    rmSync(d, { recursive: true, force: true });
+    removeDir(d);
   }
   _dirs.length = 0;
 }
